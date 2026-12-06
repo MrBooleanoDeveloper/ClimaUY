@@ -1,6 +1,8 @@
-self.options = {
-    "domain": "5gvci.com",
-    "zoneId": 12352576
-}
-self.lary = ""
-importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
+const CACHE='climauy-shell-v6.0';
+const SHELL=["./agenda.html", "./aire.html", "./alertas.html", "./climatologia.html", "./comparar.html", "./detalles.html", "./extremos.html", "./favoritos.html", "./fin-de-semana.html", "./fuentes.html", "./guia.html", "./historial.html", "./horas.html", "./index.html", "./lluvia.html", "./localidades.html", "./luna.html", "./mapas.html", "./modelos.html", "./nacional.html", "./observaciones.html", "./pronostico.html", "./radar.html", "./satelite.html", "./sol.html", "./clima.css?v=6.0", "./clima.js?v=6.0", "./extras.js?v=6.0"];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('climauy-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin)return;
+const base=new URL('./',self.location.href);const rel='./'+url.pathname.slice(base.pathname.length)+url.search;
+if(req.mode!=='navigate'&&!SHELL.includes(rel))return;
+event.respondWith(fetch(req).then(response=>{if(response.ok&&(req.mode==='navigate'&&SHELL.includes('./'+url.pathname.slice(base.pathname.length))||SHELL.includes(rel))){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(c=>c.put(req,copy)));}return response;}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(req)|| (req.mode==='navigate'?await c.match('./'+url.pathname.slice(base.pathname.length))||await c.match('./index.html'):null)||new Response('Sin conexión',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}));});

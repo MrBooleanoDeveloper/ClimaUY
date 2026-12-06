@@ -1,0 +1,16 @@
+CLIMAUY 6.0 — actualización acumulativa desde 4.2
+
+INSTALACIÓN
+1. Hacé una copia de seguridad del repositorio actual.
+2. Subí todos los archivos de este ZIP a la raíz de GitHub Pages, reemplazando los anteriores, incluido sw.js. No hay que editar index.html manualmente.
+3. Conservá el CNAME, privacy.html, la carpeta pwa y los archivos del APK que ya tengas. El manifest y los iconos actuales se siguen usando.
+4. Abrí la web con conexión; recargá una segunda vez si un service worker anterior mantiene la versión vieja. Si persiste, eliminá el almacenamiento del sitio desde la configuración del navegador (esto borra favoritos y preferencias; primero probá recargar).
+
+25 páginas HTML. 16 de la base 4.2 y 9 nuevas: horas, detalles, agenda, luna, extremos, satelite, radar, fuentes y localidades. Sin servidor, sin instalaciones adicionales.
+Los pronósticos son estimaciones, no observaciones. Advertencias: enlace directo oficial INUMET. Radar: enlaces externos, no un radar incorporado. Satélite: imagen remota NOAA con enlace alternativo a animación oficial; no se confirmó la ruta de imagen en vivo. Luna: estimación del mes sinódico, no efemérides exactas.
+La búsqueda de localidades usa GeoNames vía Open-Meteo (30 preinstaladas; otras mediante búsqueda). El mapa muestra 30 lugares más el seleccionado, no una superficie interpolada ni radar.
+La caché local permite mostrar pronósticos previamente consultados por hasta 24 horas cuando falla la red. Nunca guarda alertas oficiales. Las páginas y estilos propios se pueden abrir sin conexión una vez instalados por el service worker; no se almacenan teselas de mapas ni imágenes de terceros.
+
+IMPORTANTE SOBRE LICENCIAS
+Open-Meteo API gratuita: únicamente uso no comercial; la licencia de datos no elimina las condiciones de uso del servicio. Si ClimaUY tiene anuncios, obtener un plan autorizado o usar un proveedor autorizado antes de activar esta versión. No exponer claves privadas en el frontend; para una API comercial, usar un backend/proxy seguro. Ver https://open-meteo.com/en/pricing y https://open-meteo.com/en/license.
+Fuentes y atribución: Open-Meteo, CAMS, GeoNames, OpenStreetMap contributors, CIRA/NOAA y enlaces a INUMET.

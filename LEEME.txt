@@ -1,4 +1,4 @@
-CLIMAUY 6.0 — actualización acumulativa desde 4.2
+CLIMAUY 6.1 — rediseño sobre 6.0
 
 INSTALACIÓN
 1. Hacé una copia de seguridad del repositorio actual.
@@ -14,3 +14,6 @@ La caché local permite mostrar pronósticos previamente consultados por hasta 2
 IMPORTANTE SOBRE LICENCIAS
 Open-Meteo API gratuita: únicamente uso no comercial; la licencia de datos no elimina las condiciones de uso del servicio. Si ClimaUY tiene anuncios, obtener un plan autorizado o usar un proveedor autorizado antes de activar esta versión. No exponer claves privadas en el frontend; para una API comercial, usar un backend/proxy seguro. Ver https://open-meteo.com/en/pricing y https://open-meteo.com/en/license.
 Fuentes y atribución: Open-Meteo, CAMS, GeoNames, OpenStreetMap contributors, CIRA/NOAA y enlaces a INUMET.
+
+REDISEÑO 6.1
+25 páginas conservadas. Menú lateral, selector permanente de localidades, nueva portada, iconos SVG y previsión visual. Se añadieron interfaz.css e interfaz.js y se actualizó sw.js. No mezclar archivos de 6.0 y 6.1. Las pruebas de sintaxis y enlaces se realizaron localmente. El navegador de prueba bloqueó la navegación local, por lo que queda pendiente la verificación visual y de APIs en vivo.
